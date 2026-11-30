@@ -91,13 +91,9 @@ for (const eventName of ['contextmenu', 'dragstart']) {
   });
 }
 
-const photoZoomArea = invitationPhoto + ', .invitation-page .photo-button, #photo-dialog';
 for (const eventName of ['touchstart', 'touchmove', 'gesturestart', 'gesturechange']) {
   document.addEventListener(eventName, (event) => {
     const isPinch = !event.touches || event.touches.length > 1;
-    if (isPinch && event.cancelable && event.target instanceof Element &&
-        event.target.closest(photoZoomArea)) {
-      event.preventDefault();
-    }
+    if (isPinch && event.cancelable) event.preventDefault();
   }, { passive: false });
 }

@@ -26,10 +26,9 @@ html.intro-active{overflow:hidden;scroll-behavior:auto}
   -webkit-user-drag: none;
 }
 
-.invitation-page img,
-.invitation-page .photo-button,
-#photo-dialog,
-#photo-dialog::backdrop {
+html,
+body,
+#photo-dialog {
   touch-action: pan-x pan-y;
 }
 
