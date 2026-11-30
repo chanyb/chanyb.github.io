@@ -16,7 +16,16 @@ window.INVITATION = {
     { image: 'wedding-story-proposal.jpg', caption: '새로운 시작으로의\n한걸음', alt: '하트 풍선과 함께한 두 사람', position: '50% 50%' },
     { image: 'wedding-story-wedding.jpg', caption: '지금부터 시작됩니다.', alt: '나란히 걸어가는 두 사람의 뒷모습', position: '50% 50%' }
   ],
-  accounts: { groom: [], bride: [] },
+  accounts: {
+    groom: [
+      { name: '유병찬', bank: '국민은행', number: '770601-00-158520' }
+    ],
+    bride: [
+      { name: '김주희', bank: '국민은행', number: '567001-04-421596' },
+      { name: '박수진', bank: '농협', number: '302-4502-1613-11' },
+      { name: '김태종', bank: '농협', number: '352-2357-3960-93' }
+    ]
+  },
   // 입력 예시: groom: [{ name: '유병찬', bank: '은행명', number: '계좌번호' }]
   transport: {
     bus: '301번, 604번, 705번\n서구보건소에서 하차 후 도보 3분',
