@@ -46,3 +46,29 @@ for(const side of ['groom','bride']){
 }
 $('#share').addEventListener('click',async()=>{if(location.protocol==='file:'){toast('웹사이트에 게시한 후 링크를 공유해 주세요.');return}const url=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'유병찬 ♥ 김주희 결혼합니다.',text:'2027년 2월 27일(토) 오전 11시 마리드엘 웨딩홀 6층',url})}else{await copy(url)}}catch(error){if(error.name!=='AbortError')await copy(url)}});
 if('IntersectionObserver' in window){document.documentElement.classList.add('js-motion');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
+
+const music = $('#wedding-music');
+const musicToggle = $('#music-toggle');
+const tracks = ['wedding-a-thousand-years.mp3', 'wedding-marry-you.mp3'];
+music.src = tracks[Math.floor(Math.random() * tracks.length)];
+
+function updateMusicButton() {
+  musicToggle.setAttribute('aria-pressed', String(!music.paused));
+  musicToggle.setAttribute('aria-label', music.paused ? '배경음악 재생' : '배경음악 일시정지');
+  musicToggle.firstElementChild.textContent = music.paused ? '♫' : 'Ⅱ';
+}
+
+music.addEventListener('playing', updateMusicButton);
+music.addEventListener('pause', updateMusicButton);
+musicToggle.addEventListener('click', async () => {
+  if (!music.paused) {
+    music.pause();
+    return;
+  }
+  try {
+    await music.play();
+  } catch {
+    toast('배경음악을 재생할 수 없습니다.');
+  }
+});
+music.play().catch(updateMusicButton);
