@@ -18,7 +18,8 @@ window.INVITATION = {
   ],
   accounts: {
     groom: [
-      { name: '유병찬', bank: '국민은행', number: '770601-00-158520' }
+      { name: '유병찬', bank: '국민은행', number: '770601-00-158520' },
+      { name: '김정숙', bank: '하나은행', number: '629-221336-00207' }
     ],
     bride: [
       { name: '김주희', bank: '국민은행', number: '567001-04-421596' },
