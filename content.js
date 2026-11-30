@@ -1,10 +1,10 @@
 // 사진·문구·연락처·계좌는 이 파일에서 수정하세요.
 // 2026-11-29 사용자 시안의 내용과 로컬 원본 사진을 반영했습니다.
 window.INVITATION = {
-  mainPhoto: 'wedding-main1.png',
-  couplePhoto: 'wedding-couple-photo.jpg?v=crop2',
+  mainPhoto: 'wedding-main2.jpeg',
+  couplePhoto: 'wedding-footer_top.jpeg',
   ringPhoto: 'wedding-cover.jpg',
-  sunsetPhoto: 'wedding-sunset.png',
+  sunsetPhoto: 'wedding-photo3.jpeg',
   since: '2024-05-13T00:00:00+09:00',
   wedding: '2027-02-27T11:00:00+09:00',
   phones: { groom: '01075207833', bride: '01046540034', venue: '0424827000' },
