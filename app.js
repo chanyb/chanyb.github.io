@@ -63,7 +63,6 @@ music.src = tracks[Math.floor(Math.random() * tracks.length)];
 function updateMusicButton() {
   musicToggle.setAttribute('aria-pressed', String(!music.paused));
   musicToggle.setAttribute('aria-label', music.paused ? '배경음악 재생' : '배경음악 일시정지');
-  musicToggle.firstElementChild.textContent = music.paused ? '♫' : 'Ⅱ';
 }
 
 music.addEventListener('playing', updateMusicButton);

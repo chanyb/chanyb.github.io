@@ -33,3 +33,8 @@ body,
 }
 
 .photo-button:disabled{cursor:default;opacity:1}
+
+#music-toggle[aria-pressed="false"] .music-icon-pause,
+#music-toggle[aria-pressed="true"] .music-icon-play {
+  display: none;
+}
