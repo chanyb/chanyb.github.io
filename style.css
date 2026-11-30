@@ -17,3 +17,20 @@ html.intro-active{overflow:hidden;scroll-behavior:auto}
 .footer-photo{width:calc(100% + 40px);margin:0 -20px 40px}.footer-photo img{display:block;width:100%;height:auto}
 
 #countdown{font-family:var(--serif)}
+
+.invitation-page img,
+#photo-dialog img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.invitation-page img,
+.invitation-page .photo-button,
+#photo-dialog,
+#photo-dialog::backdrop {
+  touch-action: pan-x pan-y;
+}
+
+.photo-button:disabled{cursor:default;opacity:1}

@@ -4,7 +4,8 @@ const $ = selector => document.querySelector(selector);
 for(const [id,key] of [['main-photo','mainPhoto'],['couple-photo','couplePhoto'],['ring-photo','ringPhoto'],['sunset-photo','sunsetPhoto']]) $('#'+id).src=config[key];
 for(const [person,number] of Object.entries(config.phones)) document.querySelector(`[data-phone="${person}"]`).href='tel:'+number;
 const dialog=$('#photo-dialog');
-function openPhoto(src,alt,caption){dialog.querySelector('img').src=src;dialog.querySelector('img').alt=alt;dialog.querySelector('p').textContent=caption;dialog.showModal();document.body.classList.add('modal-open')}
+const desktopPhotoInput = window.matchMedia('(hover: hover) and (pointer: fine)');
+function openPhoto(src,alt,caption){if(desktopPhotoInput.matches)return;dialog.querySelector('img').src=src;dialog.querySelector('img').alt=alt;dialog.querySelector('p').textContent=caption;dialog.showModal();document.body.classList.add('modal-open')}
 $('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
@@ -17,6 +18,13 @@ config.story.forEach(item=>{
  button.addEventListener('click',()=>openPhoto(item.image,item.alt,item.caption));
  const caption=document.createElement('p');caption.className='story-caption';caption.textContent=item.caption;li.append(button,caption);$('#story-items').append(li);
 });
+function updatePhotoButtons() {
+  document.querySelectorAll('.photo-button').forEach((button) => {
+    button.disabled = desktopPhotoInput.matches;
+  });
+}
+updatePhotoButtons();
+desktopPhotoInput.addEventListener('change', updatePhotoButtons);
 for(let cell=0;cell<29;cell++){const el=document.createElement('span');if(cell>0){el.textContent=cell;el.setAttribute('aria-label',`2월 ${cell}일`)}else{el.setAttribute('aria-hidden','true')}if(cell===27){el.className='wedding-day';el.setAttribute('aria-label','2월 27일 토요일, 오전 11시 결혼식')}$('#dates').append(el)}
 for(const key of ['bus','subway','car','parking']) $('#'+key+'-guide').textContent=config.transport[key];
 const KST=9*60*60*1000;
@@ -73,3 +81,23 @@ musicToggle.addEventListener('click', async (event) => {
   }
 });
 musicToggle.click();
+
+const invitationPhoto = '.invitation-page img, #photo-dialog img';
+for (const eventName of ['contextmenu', 'dragstart']) {
+  document.addEventListener(eventName, (event) => {
+    if (event.target instanceof Element && event.target.matches(invitationPhoto)) {
+      event.preventDefault();
+    }
+  });
+}
+
+const photoZoomArea = invitationPhoto + ', .invitation-page .photo-button, #photo-dialog';
+for (const eventName of ['touchstart', 'touchmove', 'gesturestart', 'gesturechange']) {
+  document.addEventListener(eventName, (event) => {
+    const isPinch = !event.touches || event.touches.length > 1;
+    if (isPinch && event.cancelable && event.target instanceof Element &&
+        event.target.closest(photoZoomArea)) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+}
