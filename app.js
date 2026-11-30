@@ -60,7 +60,7 @@ function updateMusicButton() {
 
 music.addEventListener('playing', updateMusicButton);
 music.addEventListener('pause', updateMusicButton);
-musicToggle.addEventListener('click', async () => {
+musicToggle.addEventListener('click', async (event) => {
   if (!music.paused) {
     music.pause();
     return;
@@ -68,7 +68,8 @@ musicToggle.addEventListener('click', async () => {
   try {
     await music.play();
   } catch {
-    toast('배경음악을 재생할 수 없습니다.');
+    updateMusicButton();
+    if (event.isTrusted) toast('배경음악을 재생할 수 없습니다.');
   }
 });
-music.play().catch(updateMusicButton);
+musicToggle.click();
