@@ -9,7 +9,7 @@ function openPhoto(src,alt,caption){if(desktopPhotoInput.matches)return;dialog.q
 $('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
-$('[data-photo="couple"]').addEventListener('click',()=>openPhoto(config.couplePhoto,$('#couple-photo').alt,'병찬 · 주희'));
+$('[data-photo="couple"]').addEventListener('click',()=>openPhoto(config.couplePhoto,$('#couple-photo').alt,'27년02월27일'));
 $('[data-photo="rings"]').addEventListener('click',()=>openPhoto(config.ringPhoto,'두 사람의 결혼반지',''));
 config.story.forEach(item=>{
  const li=document.createElement('li');li.className='story-item reveal';
